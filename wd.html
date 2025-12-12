@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Registration Form with Validation</title>
+</head>
+<body>
+  <h2>User Registration Form</h2>
+
+  <form id="regForm" onsubmit="return false;">
+    <!-- Name -->
+    <label for="name">Full Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <!-- Date of Birth -->
+    <label for="dob">Date of Birth:</label><br>
+    <input type="date" id="dob"><br><br>
+
+    <!-- Gender -->
+    <label>Gender:</label><br>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <input type="radio" name="gender" value="Other"> Other<br><br>
+
+    <!-- Email -->
+    <label for="email">Email:</label><br>
+    <input type="email" id="email"><br><br>
+
+    <!-- Mobile -->
+    <label for="mobile">Mobile No.:</label><br>
+    <input type="tel" id="mobile"><br><br>
+
+    <!-- Address -->
+    <label for="address">Address:</label><br>
+    <textarea id="address" rows="3" cols="30"></textarea><br><br>
+
+    <!-- State -->
+    <label for="state">State:</label><br>
+    <select id="state">
+      <option value="">--Select State--</option>
+      <option value="Gujarat">Gujarat</option>
+      <option value="Maharashtra">Maharashtra</option>
+      <option value="Rajasthan">Rajasthan</option>
+    </select><br><br>
+
+    <!-- Education -->
+    <label>Education:</label><br>
+    <input type="checkbox" class="edu" value="10th">10th
+    <input type="checkbox" class="edu" value="12th">12th
+    <input type="checkbox" class="edu" value="Graduation">Graduation
+    <input type="checkbox" class="edu" value="Post-Graduation">Post-Graduation<br><br>
+
+    <!-- Photo Upload -->
+    <label for="photo">Upload Photo:</label><br>
+    <input type="file" id="photo"><br><br>
+
+    <!-- Display Button -->
+    <button type="button" onclick="displayInfo()">Display Info</button>
+    <button type="reset">Reset</button>
+  </form>
+
+  <h3>Entered Information:</h3>
+  <div id="output" style="white-space: pre-line; border: 1px solid #aaa; padding: 10px;"></div>
+
+  <script>
+    function displayInfo() {
+      // Get values
+      let name = document.getElementById("name").value.trim();
+      let dob = document.getElementById("dob").value;
+      let email = document.getElementById("email").value.trim();
+      let mobile = document.getElementById("mobile").value.trim();
+      let address = document.getElementById("address").value.trim();
+      let state = document.getElementById("state").value;
+      let photo = document.getElementById("photo").value;
+      let genderOption = document.querySelector('input[name="gender"]:checked');
+      let eduChecked = document.querySelectorAll(".edu:checked");
+
+      // Validation checks
+      if (name === "") return alert("Please enter your name.");
+      if (dob === "") return alert("Please select your date of birth.");
+      if (!genderOption) return alert("Please select your gender.");
+      if (email === "" || !email.includes("@")) return alert("Please enter a valid email.");
+      if (mobile === "" || mobile.length !== 10 || isNaN(mobile)) return alert("Please enter a valid 10-digit mobile number.");
+      if (address === "") return alert("Please enter your address.");
+      if (state === "") return alert("Please select your state.");
+      if (eduChecked.length === 0) return alert("Please select at least one education qualification.");
+      if (photo === "") return alert("Please upload a photo.");
+
+      // Combine selected values
+      let gender = genderOption.value;
+      let education = Array.from(eduChecked).map(cb => cb.value).join(", ");
+
+      // Output string
+      let output = `
+Full Name     : ${name}
+Date of Birth : ${dob}
+Gender        : ${gender}
+Email         : ${email}
+Mobile No.    : ${mobile}
+Address       : ${address}
+State         : ${state}
+Education     : ${education}`;
+
+      // Display
+      document.getElementById("output").innerText = output;
+    }
+  </script>
+</body>
+</html>
